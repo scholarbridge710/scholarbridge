@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover scholarships, university admissions guidance and international study opportunities with ScholarBridge.">
+  <title>ScholarBridge | Your Future Has No Borders</title>
+  <style>
+    :root {
+      --navy:#102746; --navy2:#18395f; --gold:#e6ad45; --cream:#f7f8fb;
+      --ink:#182638; --muted:#64748b; --white:#fff; --line:#e5eaf1;
+      --shadow:0 14px 40px rgba(16,39,70,.09);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit}
+    .container{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{font-size:1.35rem;font-weight:850;letter-spacing:-.7px;color:var(--navy);text-decoration:none}
+    .brand span{color:var(--gold)}
+    nav{display:flex;gap:25px;align-items:center}
+    nav a{text-decoration:none;color:#41536a;font-size:.92rem;font-weight:650}
+    nav a:hover{color:var(--gold)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:12px 18px;background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none;cursor:pointer;transition:.2s}
+    .nav-cta:hover,.btn:hover{transform:translateY(-2px);filter:brightness(.97)}
+    .menu-btn{display:none;background:none;border:0;font-size:1.6rem;color:var(--navy)}
+    .hero{background:radial-gradient(circle at 85% 20%,rgba(230,173,69,.2),transparent 28%),linear-gradient(120deg,#102746,#1b416a);color:white;padding:88px 0 82px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+    .eyebrow{color:#f2c66f;font-weight:800;text-transform:uppercase;letter-spacing:1.7px;font-size:.78rem}
+    h1{font-size:clamp(2.6rem,5vw,4.5rem);line-height:1.06;letter-spacing:-2px;margin:15px 0 20px;max-width:680px}
+    .hero p{font-size:1.12rem;color:#d7e2ef;max-width:610px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.55);border-radius:9px;padding:11px 18px;color:#fff;text-decoration:none;font-weight:750}
+    .hero-card{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+    .hero-card .big{font-size:3rem;font-weight:850;color:#f2c66f;line-height:1.1}
+    .hero-card h3{margin:8px 0;color:white}
+    .hero-card p{font-size:.95rem;margin:0;color:#d7e2ef}
+    .mini-list{display:grid;gap:13px;margin-top:24px}
+    .mini-item{display:flex;gap:12px;align-items:center;color:#eef4fb;font-size:.94rem}
+    .mini-icon{width:34px;height:34px;border-radius:10px;background:rgba(230,173,69,.18);display:grid;place-items:center}
+    .trust{border-bottom:1px solid var(--line);background:#fff}
+    .trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:22px 0;text-align:center;color:#526276;font-weight:700;font-size:.93rem}
+    section{padding:76px 0}
+    .section-head{text-align:center;max-width:680px;margin:0 auto 34px}
+    .section-head .eyebrow{color:#b17a1e}
+    h2{font-size:clamp(1.9rem,3vw,2.6rem);letter-spacing:-1px;line-height:1.15;color:var(--navy);margin:9px 0 12px}
+    .section-head p{color:var(--muted);margin:0}
+    .search-panel{background:white;border:1px solid var(--line);box-shadow:var(--shadow);padding:18px;border-radius:14px;display:grid;grid-template-columns:1fr 220px auto;gap:12px;margin:0 auto 28px;max-width:900px}
+    input,select,textarea{width:100%;font:inherit;padding:12px 13px;border:1px solid #d9e1eb;border-radius:8px;background:#fff;color:var(--ink)}
+    input:focus,select:focus,textarea:focus{outline:2px solid rgba(230,173,69,.45);border-color:var(--gold)}
+    .search-panel button{border:0;border-radius:8px;background:var(--navy);color:white;padding:12px 22px;font-weight:750;cursor:pointer}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff;box-shadow:0 5px 20px rgba(16,39,70,.035);display:flex;flex-direction:column;min-height:245px}
+    .card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .tag{font-size:.75rem;font-weight:800;color:#815710;background:#fff3d9;border-radius:30px;padding:5px 10px}
+    .country{font-size:.82rem;color:var(--muted);font-weight:700}
+    .card h3{color:var(--navy);margin:15px 0 7px;font-size:1.15rem;line-height:1.3}
+    .card p{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+    .card-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+    .deadline{font-size:.8rem;color:#68788b}
+    .card-link{font-weight:800;color:#9b6818;text-decoration:none;font-size:.88rem}
+    .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px}
+    .categories{background:var(--cream)}
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .category{background:#fff;border:1px solid var(--line);border-radius:13px;padding:23px;text-decoration:none;transition:.2s}
+    .category:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .category .emoji{font-size:1.8rem}
+    .category h3{margin:10px 0 3px;color:var(--navy);font-size:1.03rem}
+    .category p{margin:0;color:var(--muted);font-size:.86rem}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .step{padding:24px;border-radius:14px;background:var(--cream)}
+    .step-num{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:850}
+    .step h3{color:var(--navy);margin:14px 0 5px}
+    .step p{margin:0;color:var(--muted);font-size:.93rem}
+    .join{background:var(--navy);color:white;text-align:center;padding:58px 25px;border-radius:18px}
+    .join h2{color:white;margin-top:0}
+    .join p{color:#d5e0ec;max-width:600px;margin:0 auto 22px}
+    .add-section{background:var(--cream)}
+    .form-wrap{max-width:760px;margin:auto;background:#fff;padding:28px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field label{display:block;font-weight:750;font-size:.88rem;margin:0 0 6px;color:var(--navy)}
+    .field.full{grid-column:1/-1}
+    .form-wrap button{margin-top:16px}
+    .notice{font-size:.82rem;color:var(--muted);margin:12px 0 0}
+    footer{background:#0b1d33;color:#cbd6e3;padding:40px 0 22px}
+    .footer-row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+    footer .brand{color:white}
+    footer p{max-width:430px;color:#aebdce;font-size:.9rem}
+    .footer-links{display:flex;gap:18px;flex-wrap:wrap}
+    .footer-links a{color:#dbe4ed;text-decoration:none;font-size:.9rem}
+    .copyright{border-top:1px solid rgba(255,255,255,.13);margin-top:28px;padding-top:18px;color:#91a3b8;font-size:.82rem}
+    @media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;padding:18px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav.open nav{display:flex}.menu-btn{display:block}.nav-cta{display:none}.hero-grid{grid-template-columns:1fr}.hero-card{max-width:520px}.cards{grid-template-columns:repeat(2,1fr)}.category-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:580px){.container{width:min(100% - 28px,1120px)}.hero{padding:64px 0}.trust-row{grid-template-columns:1fr;gap:8px}.search-panel{grid-template-columns:1fr}.cards,.steps{grid-template-columns:1fr}.category-grid{grid-template-columns:1fr 1fr}section{padding:58px 0}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-wrap{padding:20px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav" id="nav">
+    <a class="brand" href="#home">Scholar<span>Bridge</span></a>
+    <nav>
+      <a href="#scholarships">Scholarships</a>
+      <a href="#explore">Explore</a>
+      <a href="#guidance">Application Help</a>
+      <a href="#add">Add a Scholarship</a>
+    </nav>
+    <a class="nav-cta" href="#scholarships">Find Opportunities</a>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Your journey starts here</div>
+        <h1>Your Future Has <span style="color:#f2c66f">No Borders.</span></h1>
+        <p>Discover scholarships, explore universities, and find guidance for your next step in education — in Pakistan and around the world.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#scholarships">Explore Scholarships</a>
+          <a class="btn-outline" href="#explore">Explore Study Destinations</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="big">Go further.</div>
+        <h3>Make informed choices about your future.</h3>
+        <p>Find opportunities in one place and always verify application details with the official provider.</p>
+        <div class="mini-list">
+          <div class="mini-item"><span class="mini-icon">🎓</span> Undergraduate and postgraduate opportunities</div>
+          <div class="mini-item"><span class="mini-icon">🌍</span> Country and university guides</div>
+          <div class="mini-item"><span class="mini-icon">📝</span> Application and essay guidance</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="trust"><div class="container trust-row"><div>🎯 Find opportunities that fit your goals</div><div>🌐 Explore study destinations worldwide</div><div>📚 Learn how to prepare stronger applications</div></div></div>
+
+  <section id="scholarships">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Find your opportunity</div>
+        <h2>Explore Scholarships</h2>
+        <p>Search the listings you add to ScholarBridge. Check each provider's official website for current eligibility and deadlines.</p>
+      </div>
+      <div class="search-panel">
+        <input id="searchInput" type="search" placeholder="Search by scholarship, country or degree..." aria-label="Search scholarships">
+        <select id="countryFilter" aria-label="Filter by country"><option value="">All countries</option></select>
+        <button onclick="renderScholarships()">Search</button>
+      </div>
+      <div class="cards" id="scholarshipCards"></div>
+    </div>
+  </section>
+
+  <section class="categories" id="explore">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Explore more</div>
+        <h2>Opportunities for Every Ambition</h2>
+        <p>Build your shortlist by destination, study level, and the kind of support you need.</p>
+      </div>
+      <div class="category-grid">
+        <a class="category" href="#scholarships"><div class="emoji">🇵🇰</div><h3>Pakistan</h3><p>Local scholarships and financial aid</p></a>
+        <a class="category" href="#scholarships"><div class="emoji">🇪🇺</div><h3>Europe</h3><p>Explore study options across Europe</p></a>
+        <a class="category" href="#scholarships"><div class="emoji">🇺🇸</div><h3>United States</h3><p>University funding and admissions</p></a>
+        <a class="category" href="#scholarships"><div class="emoji">🌏</div><h3>Asia & Beyond</h3><p>Discover opportunities worldwide</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="guidance">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">A clearer application journey</div>
+        <h2>From Discovery to Application</h2>
+        <p>Use a simple process to turn an opportunity into a well-prepared application.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><h3>Discover</h3><p>Search opportunities by country, degree level, funding and eligibility.</p></div>
+        <div class="step"><div class="step-num">2</div><h3>Prepare</h3><p>Review requirements and organise your essays, references and documents.</p></div>
+        <div class="step"><div class="step-num">3</div><h3>Apply</h3><p>Use the official provider link, check the deadline and submit your application.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="join">
+        <h2>Take the Next Step Toward Your Future</h2>
+        <p>Explore opportunities, ask questions, and share useful information with other students.</p>
+        <a class="btn" href="#scholarships">Start Exploring</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="add-section" id="add">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Keep the directory growing</div>
+        <h2>Add a Scholarship</h2>
+        <p>Add an opportunity and its official application page to this website.</p>
+      </div>
+      <form class="form-wrap" id="scholarshipForm">
+        <div class="form-grid">
+          <div class="field"><label for="title">Scholarship name *</label><input id="title" required placeholder="e.g. University Scholarship"></div>
+          <div class="field"><label for="country">Country *</label><input id="country" required placeholder="e.g. Italy"></div>
+          <div class="field"><label for="degree">Study level</label><select id="degree"><option>Undergraduate</option><option>Master's</option><option>PhD</option><option>Multiple levels</option><option>Other</option></select></div>
+          <div class="field"><label for="funding">Funding type</label><select id="funding"><option>Fully funded</option><option>Full tuition</option><option>Partial funding</option><option>Other</option></select></div>
+          <div class="field"><label for="deadline">Deadline</label><input id="deadline" placeholder="e.g. 15 March 2027"></div>
+          <div class="field"><label for="link">Official application URL *</label><input id="link" type="url" required placeholder="https://..."></div>
+          <div class="field full"><label for="description">Short description</label><textarea id="description" rows="3" placeholder="Eligibility, benefits, or useful details..."></textarea></div>
+        </div>
+        <button class="btn" type="submit">Add Scholarship</button>
+        <p class="notice">Demo version: entries are saved in this browser only (local storage). They are not published to a shared website or database.</p>
+        <p class="notice" id="formMessage" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <div><a class="brand" href="#home">Scholar<span>Bridge</span></a><p>Bridging students to global opportunities through scholarship discovery, university information and application guidance.</p></div>
+      <div class="footer-links"><a href="#scholarships">Scholarships</a><a href="#explore">Study Destinations</a><a href="#guidance">Application Help</a><a href="#add">Add a Listing</a></div>
+    </div>
+    <div class="copyright">© <span id="year"></span> ScholarBridge. Always confirm details and deadlines with the official scholarship provider.</div>
+  </div>
+</footer>
+
+<script>
+  // These are demonstration entries, not verified or currently open scholarships.
+  // Replace them with real opportunities and official provider links before publishing.
+  const demoScholarships = [
+    {title:"Example Undergraduate Scholarship",country:"Italy",degree:"Undergraduate",funding:"Fully funded",deadline:"Check official website",description:"Demonstration listing. Replace with verified eligibility, benefits and deadline information.",link:"https://example.com"},
+    {title:"Example International Student Award",country:"United Kingdom",degree:"Undergraduate",funding:"Full tuition",deadline:"Check official website",description:"Sample card to show how a university award could appear in the directory.",link:"https://example.com"},
+    {title:"Example Graduate Opportunity",country:"Germany",degree:"Master's",funding:"Partial funding",deadline:"Check official website",description:"Demonstration listing. Add the official application page and current details.",link:"https://example.com"}
+  ];
+  let scholarships = JSON.parse(localStorage.getItem("scholarbridgeScholarships") || "null") || demoScholarships;
+
+  function safeUrl(value) {
+    try { const u = new URL(value); return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "#"; }
+    catch { return "#"; }
+  }
+  function renderScholarships() {
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+    const country = document.getElementById("countryFilter").value;
+    const list = scholarships.filter(s =>
+      (!country || s.country === country) &&
+      [s.title,s.country,s.degree,s.funding,s.description].join(" ").toLowerCase().includes(query)
+    );
+    const holder = document.getElementById("scholarshipCards");
+    holder.innerHTML = "";
+    if (!list.length) {
+      holder.innerHTML = '<div class="empty">No matching scholarships found. Try another search.</div>';
+      return;
+    }
+    list.forEach(s => {
+      const card = document.createElement("article");
+      card.className = "card";
+      const top = document.createElement("div"); top.className = "card-top";
+      const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = s.funding;
+      const countryEl = document.createElement("span"); countryEl.className = "country"; countryEl.textContent = "📍 " + s.country;
+      top.append(tag,countryEl);
+      const title = document.createElement("h3"); title.textContent = s.title;
+      const desc = document.createElement("p"); desc.textContent = (s.degree ? s.degree + " · " : "") + (s.description || "");
+      const bottom = document.createElement("div"); bottom.className = "card-bottom";
+      const deadline = document.createElement("span"); deadline.className = "deadline"; deadline.textContent = "Deadline: " + (s.deadline || "Check provider");
+      const link = document.createElement("a"); link.className = "card-link"; link.href = safeUrl(s.link); link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Official link ↗";
+      bottom.append(deadline,link); card.append(top,title,desc,bottom); holder.append(card);
+    });
+  }
+  function updateCountries() {
+    const select = document.getElementById("countryFilter");
+    const current = select.value;
+    const countries = [...new Set(scholarships.map(s => s.country).filter(Boolean))].sort();
+    select.innerHTML = '<option value="">All countries</option>';
+    countries.forEach(c => { const option = document.createElement("option"); option.value = c; option.textContent = c; select.append(option); });
+    select.value = countries.includes(current) ? current : "";
+  }
+  document.getElementById("scholarshipForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const item = {
+      title:document.getElementById("title").value.trim(),
+      country:document.getElementById("country").value.trim(),
+      degree:document.getElementById("degree").value,
+      funding:document.getElementById("funding").value,
+      deadline:document.getElementById("deadline").value.trim() || "Check official website",
+      link:document.getElementById("link").value.trim(),
+      description:document.getElementById("description").value.trim()
+    };
+    if (!safeUrl(item.link) || item.link === "#") {
+      document.getElementById("formMessage").textContent = "Please enter a valid http or https official link.";
+      return;
+    }
+    scholarships.unshift(item);
+    localStorage.setItem("scholarbridgeScholarships", JSON.stringify(scholarships));
+    updateCountries(); renderScholarships(); this.reset();
+    document.getElementById("formMessage").textContent = "Scholarship added in this browser.";
+  });
+  document.getElementById("searchInput").addEventListener("input", renderScholarships);
+  document.getElementById("countryFilter").addEventListener("change", renderScholarships);
+  document.getElementById("year").textContent = new Date().getFullYear();
+  updateCountries(); renderScholarships();
+</script>
+</body>
+</html>
